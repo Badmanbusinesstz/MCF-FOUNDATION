@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCF Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- CSS ZA DASHBOARD --- */
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #ff9800;
+            --sidebar-width: 250px;
+            --text-dark: #333;
+            --bg-light: #f4f6f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 1. SIDEBAR (Upande wa kushoto) */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: #222;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100%;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            background-color: var(--secondary-color);
+            text-align: center;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .sidebar-menu li a {
+            display: block;
+            padding: 15px 20px;
+            color: #bbb;
+            text-decoration: none;
+            transition: 0.3s;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-menu li a:hover, .sidebar-menu li a.active {
+            background-color: #333;
+            color: white;
+            border-left-color: var(--secondary-color);
+        }
+
+        .sidebar-menu li a i {
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* 2. MAIN CONTENT (Katikati) */
+        .main-content {
+            margin-left: var(--sidebar-width); /* Inasogea ili isiingiliane na sidebar */
+            flex: 1;
+            padding: 20px;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .header {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* CARDS (Viboksi vya takwimu) */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .card-info h3 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+        }
+
+        .card-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            opacity: 0.5;
+        }
+
+        /* TABLE (Jedwali la taarifa) */
+        .recent-activity {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .recent-activity h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        table th {
+            background-color: #f8f9fa;
+            color: #555;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: white;
+        }
+        .status.new { background-color: #28a745; } /* Green */
+        .status.pending { background-color: #ffc107; color: #333; } /* Yellow */
+
+        /* Responsive (Simu) */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+            .sidebar-header h2, .sidebar-menu li a span {
+                display: none;
+            }
+            .sidebar-menu li a {
+                text-align: center;
+                padding: 15px 0;
+            }
+            .sidebar-menu li a i {
+                margin: 0;
+                font-size: 1.2rem;
+            }
+            .main-content {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>MCF ADMIN</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+            <li><a href="#"><i class="fas fa-users"></i> <span>Walengwa</span></a></li>
+            <li><a href="#"><i class="fas fa-hand-holding-heart"></i> <span>Michango</span></a></li>
+            <li><a href="#"><i class="fas fa-envelope"></i> <span>Meseji</span></a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> <span>Mipangilio</span></a></li>
+            <br><br>
+            <li><a href="index.html"><i class="fas fa-sign-out-alt"></i> <span>Rudi Website</span></a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        
+        <header class="header">
+            <h3>Ubao wa Takwimu</h3>
+            <div class="user-info">
+                <span>Admin: <strong>Mabula</strong></span>
+                <i class="fas fa-user-circle" style="font-size: 2rem; color: #555;"></i>
+            </div>
+        </header>
+
+        <div class="cards-container">
+            
+            <div class="card">
+                <div class="card-info">
+                    <h3>120</h3>
+                    <p>Walengwa (Jumla)</p>
+                </div>
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-info">
+                    <h3>Tsh 2.5M</h3>
+                    <p>Michango Mwezi Huu</p>
+                </div>
+                <div class="card-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-info">
+                    <h3>5</h3>
+                    <p>Meseji Mpya</p>
+                </div>
+                <div class="card-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-info">
+                    <h3>15</h3>
+                    <p>Vifaa Vilivyogawiwa</p>
+                </div>
+                <div class="card-icon">
+                    <i class="fas fa-wheelchair"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h2>Meseji za Hivi Karibuni (Kutoka Website)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Jina</th>
+                        <th>Ujumbe</th>
+                        <th>Tarehe</th>
+                        <th>Hali</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Juma Hamisi</td>
+                        <td>Nataka kuchangia baiskeli...</td>
+                        <td>24 Nov 2024</td>
+                        <td><span class="status new">Mpya</span></td>
+                    </tr>
+                    <tr>
+                        <td>Asha Juma</td>
+                        <td>Naomba kuulizia kuhusu kujiunga...</td>
+                        <td>23 Nov 2024</td>
+                        <td><span class="status pending">Inasubiri</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mesaidizi Ltd</td>
+                        <td>Tunataka kushirikiana nanyi...</td>
+                        <td>22 Nov 2024</td>
+                        <td><span class="status new">Mpya</span></td>
+                    </tr>
+                    <tr>
+                        <td>Peter John</td>
+                        <td>Hongereni kwa kazi nzuri...</td>
+                        <td>20 Nov 2024</td>
+                        <td><span class="status pending">Inasubiri</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html> 

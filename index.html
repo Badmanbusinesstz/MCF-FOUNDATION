@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCF - Mabula Charity Foundation</title>
+    <style>
+        /* --- CSS STYLES (Muonekano wa Website) --- */
+        :root {
+            --primary-color: #0056b3; /* Bluu nzito - Uaminifu */
+            --secondary-color: #ff9800; /* Rangi ya chungwa - Matumaini */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Hero Section (Picha kubwa ya mwanzo) */
+        .hero {
+            background-color: #e2e2e2; /* Hapa unaweza kuweka picha */
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background-image: linear-gradient(rgba(0, 86, 179, 0.8), rgba(0, 86, 179, 0.8)), url('https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            background: #e68900;
+            transform: scale(1.05);
+        }
+
+        /* Kuhusu Sisi & Huduma */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* Mawasiliano */
+        .contact {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 10px;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+        }
+
+        /* Responsive kwa Simu */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 15px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>MCF <span>FOUNDATION</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Nyumbani</a></li>
+                    <li><a href="#about">Kuhusu Sisi</a></li>
+                    <li><a href="#services">Huduma</a></li>
+                    <li><a href="#contact">Wasiliana</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>MABULA CHARITY FOUNDATION</h1>
+        <p>"Upendo kwa wote, msaada kwa wenye Uitaji"</p>
+        <a href="#contact" class="btn">Jiunge Nasi Leo</a>
+    </section>
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Kuhusu Sisi</h2>
+            <p style="text-align: center; font-size: 1.1rem;">
+                MCF Mabula Charity Foundation ni shirika lisilo la kiserikali lililojikita katika kurejesha tabasamu na matumaini kwa jamii, 
+                hususan watu wenye mahitaji maalum. Tunaamini kuwa kila binadamu ana haki ya kupendwa, kuthaminiwa, na kupata huduma bora.
+            </p>
+        </div>
+    </section>
+
+    <section id="services" style="background-color: #e9eff5;">
+        <h2 class="section-title">Tunachokifanya</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3> Makazi na Malezi</h3>
+                <p>Tunatoa mazingira salama na rafiki kwa watoto na watu wazima wenye mahitaji maalum wasio na makazi.</p>
+            </div>
+            <div class="service-card">
+                <h3> Elimu Jumuishi</h3>
+                <p>Tunahakikisha upatikanaji wa vifaa vya kujifunzia na elimu inayozingatia mahitaji ya kila mtu.</p>
+            </div>
+            <div class="service-card">
+                <h3> Vifaa Saidizi</h3>
+                <p>Tunagawanya baiskeli, fimbo nyeupe, na vifaa vingine vya kusaidia kutembea na kusikia.</p>
+            </div>
+             <div class="service-card">
+                <h3> Huduma za Afya</h3>
+                <p>Tunatoa msaada wa matibabu na ushauri nasaha kwa walengwa wetu ili kuboresha afya zao.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Wasiliana Nasi</h2>
+            <p>Je, ungependa kutoa msaada au kuuliza swali? Tuandikie hapa.</p>
+            <br>
+            <form class="contact-form">
+                <input type="text" placeholder="Jina Lako Kamili" required>
+                <input type="email" placeholder="Barua Pepe (Email)" required>
+                <textarea rows="5" placeholder="Ujumbe wako hapa..." required></textarea>
+                <button type="submit" class="btn">Tuma Ujumbe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 MCF Mabula Charity Foundation. Haki zote zimehifadhiwa.</p>
+        <p>Imetengenezwa kwa upendo </p>
+    </footer>
+
+</body>
+</html>
